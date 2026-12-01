@@ -1,0 +1,6 @@
+{
+  "summary": "Architectural and UX implementation plan for VARKYRO's complete four-service internal marketplace experience: Service Hub, Software Marketplace (Blue), AI Model Marketplace (Purple), Data Marketplace (Green) with safe sample previews and strict PII rejection, Verification & Certificate Services with live AI analysis status, and a unified seller upload workbench supporting real upload progress and original animated GIF previews up to 15 MB while preserving all approved external screens.",
+  "updatedAt": "2026-12-01T13:57:00.875325932Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

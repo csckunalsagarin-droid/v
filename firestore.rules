@@ -1,0 +1,284 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'handle',
+          'activePortalRole',
+          'sellerVerified',
+          'showContactAfterPurchase',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'handle',
+          'activePortalRole',
+          'sellerVerified',
+          'showContactAfterPurchase',
+          'bio',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 40 && data.handle.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.activePortalRole in ['buyer', 'seller', 'both'] &&
+        data.sellerVerified is bool &&
+        data.showContactAfterPurchase is bool &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 300)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'emailVerified',
+          'mobileVerified',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'emailVerified',
+          'mobile',
+          'mobileVerified',
+          'companyName',
+          'country',
+          'supportEmail',
+          'supportPhone',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.emailVerified is bool &&
+        data.mobileVerified is bool &&
+        (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 24)) &&
+        (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 120)) &&
+        (!('country' in data) || (data.country is string && data.country.size() <= 80)) &&
+        (!('supportEmail' in data) || (data.supportEmail is string && data.supportEmail.size() <= 160)) &&
+        (!('supportPhone' in data) || (data.supportPhone is string && data.supportPhone.size() <= 24)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'id',
+          'recipientUid',
+          'type',
+          'title',
+          'message',
+          'read',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'recipientUid',
+          'type',
+          'title',
+          'message',
+          'read',
+          'linkTarget',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.recipientUid) &&
+        data.type in ['order', 'verification', 'certificate', 'system'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+        data.read is bool &&
+        (!('linkTarget' in data) || (data.linkTarget is string && data.linkTarget.size() <= 120)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAccountPreferences(data) {
+      return data.keys().hasAll([
+          'uid',
+          'defaultMarketplace',
+          'preferredLocale',
+          'wishlistIds',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'defaultMarketplace',
+          'preferredLocale',
+          'wishlistIds',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.defaultMarketplace in ['all', 'software', 'ai_model', 'data'] &&
+        data.preferredLocale is string && data.preferredLocale.size() >= 2 && data.preferredLocale.size() <= 16 &&
+        data.wishlistIds is list && data.wishlistIds.size() <= 50 &&
+        (data.wishlistIds.size() == 0 || (data.wishlistIds[0] is string && data.wishlistIds[0].size() <= 128)) &&
+        data.updatedAt is timestamp;
+    }
+
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+
+    match /users_public/{uid} {
+      allow get: if isSignedIn() && isValidId(uid);
+      allow list: if isSignedIn() && existing().uid == request.auth.uid;
+      allow create: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUserPublic(incoming()) &&
+        incoming().sellerVerified == false &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isValidUserPublic(incoming()) &&
+        (isAdmin() || (
+          isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().sellerVerified == existing().sellerVerified &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'handle',
+            'activePortalRole',
+            'showContactAfterPurchase',
+            'bio',
+            'updatedAt'
+          ])
+        ));
+      allow delete: if isAdmin();
+    }
+
+    match /users_private/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUserPrivate(incoming()) &&
+        incoming().mobileVerified == false &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isValidUserPrivate(incoming()) &&
+        (isAdmin() || (
+          isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().emailVerified == existing().emailVerified &&
+          incoming().mobileVerified == existing().mobileVerified &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'email',
+            'mobile',
+            'companyName',
+            'country',
+            'supportEmail',
+            'supportPhone',
+            'updatedAt'
+          ])
+        ));
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isVerifiedUser() && isValidId(notificationId) && (existing().recipientUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().recipientUid == request.auth.uid;
+      allow create: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().id == notificationId &&
+        incoming().recipientUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        (isAdmin() || (
+          existing().recipientUid == request.auth.uid &&
+          incoming().id == existing().id &&
+          incoming().recipientUid == existing().recipientUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])
+        ));
+      allow delete: if isVerifiedUser() && isValidId(notificationId) && (existing().recipientUid == request.auth.uid || isAdmin());
+    }
+
+    match /account_preferences/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidAccountPreferences(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidAccountPreferences(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'defaultMarketplace',
+          'preferredLocale',
+          'wishlistIds',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+    }
+  }
+}

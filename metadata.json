@@ -1,0 +1,8 @@
+{
+  "name": "VARKYRO",
+  "description": "VARKYRO — One Platform, Three Marketplaces for Software, AI Models, and Datasets with verification, Razorpay checkout, and official certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
