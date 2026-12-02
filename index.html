@@ -3,29 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- VARKYRO SEO -->
     <title>VARKYRO — One Platform. Three Marketplaces.</title>
+
     <meta
       name="description"
-      content="Buy, sell, and verify Software, AI Models, and Datasets on VARKYRO with Razorpay escrow checkout and official purchase & seller certificates."
+      content="Buy, sell, and verify Software, AI Models, and Datasets on VARKYRO with Razorpay payment verification and purchase and seller certificates."
     />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+
+    <link rel="canonical" href="https://varkyro.com/" />
+
+    <!-- Website identity -->
+    <meta name="application-name" content="VARKYRO" />
+    <meta name="author" content="VARKYRO" />
+    <meta name="theme-color" content="#f8fafc" />
+
+    <!-- Open Graph metadata -->
     <meta property="og:title" content="VARKYRO — One Platform. Three Marketplaces." />
     <meta
       property="og:description"
-      content="Buy, sell, and verify Software, AI Models, and Datasets on VARKYRO with Razorpay escrow checkout and official purchase & seller certificates."
+      content="Buy, sell, and verify Software, AI Models, and Datasets on VARKYRO with Razorpay payment verification and purchase and seller certificates."
     />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://varkyro.com/" />
+    <meta property="og:site_name" content="VARKYRO" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / social sharing metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="VARKYRO — One Platform. Three Marketplaces."
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Software, AI Models, and Datasets on VARKYRO."
+    />
+
+    <!-- Website icon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Canonical domain connection -->
+    <link rel="preconnect" href="https://varkyro.com" />
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- VARKYRO structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "VARKYRO",
+        "url": "https://varkyro.com/",
+        "description": "VARKYRO is a digital marketplace platform for Software, AI Models, and Datasets.",
+        "inLanguage": "en",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://varkyro.com/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+
+    <!-- Razorpay checkout script: original script preserved -->
     <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
   </head>
+
   <body class="bg-slate-50 text-slate-900 antialiased">
     <div id="root"></div>
+
+    <!-- Original React entry point preserved -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
