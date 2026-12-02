@@ -20,13 +20,23 @@ export interface CanonicalDomainConfig {
   };
 }
 
-function normalizeOrigin(rawUrl: string): string {
+function ensureSchemeAndNormalizeOrigin(rawUrl: string): string {
   const trimmed = rawUrl.trim().replace(/\/+$/, '');
+  const isLocalHost =
+    trimmed.startsWith('localhost') ||
+    trimmed.startsWith('127.0.0.1') ||
+    trimmed.startsWith('http://localhost') ||
+    trimmed.startsWith('http://127.0.0.1');
+
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `${isLocalHost ? 'http' : 'https'}://${trimmed}`;
+
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(withScheme);
     return `${parsed.protocol}//${parsed.host}`;
   } catch {
-    return trimmed;
+    return withScheme;
   }
 }
 
@@ -44,15 +54,15 @@ export function getDomainConfiguration(): CanonicalDomainConfig {
   let statusMessage =
     'Setup Required — Configure PUBLIC_APP_URL with your canonical HTTPS production domain.';
 
-  if (hasPublicUrl) {
-    canonicalBaseUrl = normalizeOrigin(publicUrlRaw);
+  if (hasPublicUrl && publicUrlRaw) {
+    canonicalBaseUrl = ensureSchemeAndNormalizeOrigin(publicUrlRaw);
     domainSource = 'PUBLIC_APP_URL';
     productionDomainConfigured = canonicalBaseUrl.startsWith('https://');
     statusMessage = productionDomainConfigured
       ? `Canonical production domain active (${canonicalBaseUrl}).`
       : `PUBLIC_APP_URL set to ${canonicalBaseUrl} (HTTPS required in production).`;
-  } else if (hasRuntimeUrl) {
-    canonicalBaseUrl = normalizeOrigin(runtimeUrlRaw);
+  } else if (hasRuntimeUrl && runtimeUrlRaw) {
+    canonicalBaseUrl = ensureSchemeAndNormalizeOrigin(runtimeUrlRaw);
     domainSource = 'APP_URL';
     const isPreviewOrLocal =
       canonicalBaseUrl.includes('localhost') ||
@@ -68,7 +78,7 @@ export function getDomainConfiguration(): CanonicalDomainConfig {
     canonicalBaseUrl,
     productionDomainConfigured,
     domainSource,
-    runtimeAppUrl: hasRuntimeUrl ? normalizeOrigin(runtimeUrlRaw) : null,
+    runtimeAppUrl: hasRuntimeUrl && runtimeUrlRaw ? ensureSchemeAndNormalizeOrigin(runtimeUrlRaw) : null,
     statusMessage,
     urls: {
       homepageUrl: `${canonicalBaseUrl}/`,
