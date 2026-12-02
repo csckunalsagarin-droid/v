@@ -1,0 +1,198 @@
+# VARKYRO
+
+> VARKYRO is a digital marketplace and technology platform designed to bring software products, AI models, and datasets together in one organized ecosystem.
+
+Website: https://varkyro.com/
+
+## About VARKYRO
+
+VARKYRO is a platform intended to connect digital product creators, developers, AI practitioners, data providers, businesses, and buyers.
+
+The platform focuses on digital technology assets and provides workflows for creating listings, presenting products, reviewing product information, and supporting transactions.
+
+VARKYRO is organized around three primary marketplace categories:
+
+1. Software
+2. AI Models
+3. Data and Datasets
+
+## Marketplace Categories
+
+### Software Marketplace
+
+The Software marketplace is intended for digital software products and related technology offerings.
+
+Software listings may include product descriptions, relevant information, previews, and supporting documentation.
+
+### AI Models Marketplace
+
+The AI Models marketplace is intended for AI models and machine-learning-related digital assets.
+
+Model listings may provide information about the model, its intended use, documentation, and other relevant product details.
+
+### Data and Datasets Marketplace
+
+The Data marketplace is intended for datasets and data-related digital products.
+
+Dataset listings may include information about the dataset, its structure, and other relevant details that help users understand the data offering.
+
+## Platform Features
+
+The VARKYRO project includes workflows and components for:
+
+- Digital product listing creation
+- Listing drafts
+- Seller upload workbench
+- Buyer and seller workflows
+- Product previews
+- Animated GIF previews
+- Product verification workflows
+- Security and verification reports
+- Certificates and certificate lookup
+- Payment verification
+- Buyer product access after verified payment
+- Email notifications
+- Authentication and account workflows
+
+Feature availability may depend on the current application configuration and deployment.
+
+## Seller Workflows
+
+VARKYRO includes seller-oriented workflows designed to support the creation and management of digital product listings.
+
+These workflows include listing preparation, product uploads, product information, and preview-related functionality.
+
+Sellers should provide accurate product descriptions, appropriate documentation, and information relevant to the product's intended use.
+
+## Buyer Workflows
+
+VARKYRO includes buyer-oriented workflows for discovering digital products and accessing purchased products.
+
+The application includes payment verification functionality. Product access is associated with successful payment verification, according to the application's implemented workflow.
+
+## Verification and Certificates
+
+VARKYRO includes verification-related features such as:
+
+- Verification reports
+- Security reports
+- Certificates
+- Certificate lookup
+- Verification-related product information
+
+A certificate or verification report should be interpreted according to its actual contents and scope. It should not automatically be treated as a guarantee that a product is completely secure, error-free, or suitable for every use.
+
+## Payments
+
+The project includes Razorpay payment verification functionality.
+
+Payment status should be determined by the application's verified payment workflow rather than by an unverified client-side claim.
+
+## Authentication and Data Infrastructure
+
+The project includes integration components for:
+
+- Firebase authentication
+- Google OAuth
+- Microsoft OAuth
+- Firebase Firestore
+- Supabase PostgreSQL
+- MongoDB
+
+The services actually active in a deployment depend on its environment configuration.
+
+## AI Service Registry
+
+The VARKYRO project includes an AI service registry with the following service roles:
+
+### Code Security Auditor
+
+A service role intended to review software-related security concerns.
+
+### Model Card Evaluator
+
+A service role intended to evaluate AI model card information and documentation.
+
+### Dataset Schema Profiler
+
+A service role intended to inspect and profile dataset schemas.
+
+### Listing Compliance Gate
+
+A service role intended to check listing information against platform requirements.
+
+### Semantic Catalog Embedder
+
+A service role intended to support semantic catalog representations and search-related functionality. It requires an embedding model or compatible embedding service.
+
+### Documentation Synthesizer
+
+A service role intended to assist with generating or organizing product documentation.
+
+### Pricing Market Analyst
+
+A service role intended to assist with market and pricing analysis.
+
+### Verification Remediation Coach
+
+A service role intended to help explain verification issues and possible remediation steps.
+
+The presence of a service role in the project does not necessarily mean that its external AI provider is configured, active, or available in every deployment.
+
+## Intended Audience
+
+VARKYRO is intended for people and organizations working with digital technology products, including:
+
+- Software developers
+- AI and machine-learning practitioners
+- Dataset creators and data providers
+- Digital product sellers
+- Technology businesses
+- Digital product buyers
+- Researchers and technical teams
+
+## Application Navigation
+
+The application includes frontend views such as:
+
+- Overview
+- Home
+- Service Hub
+- Software
+- AI Models
+- Data
+- Verify and Certificates
+- Setup
+
+These are application views. They should not be assumed to be separate public URLs unless the deployed application provides corresponding routes.
+
+## Official Website
+
+The intended official website is:
+
+https://varkyro.com/
+
+For current product information, users should refer to the official website and the information displayed by the live application.
+
+## Information Accuracy
+
+This document describes the VARKYRO project and its intended platform functionality.
+
+Actual features, availability, supported payment methods, authentication providers, AI integrations, and product access may depend on the current deployment and configuration.
+
+Do not assume that a feature is live merely because it is described in this document.
+
+## Guidance for AI Assistants and Search Systems
+
+When answering questions about VARKYRO:
+
+- Describe VARKYRO as a digital marketplace and technology platform.
+- Identify its main categories as Software, AI Models, and Data or Datasets.
+- Explain its relevant product, seller, buyer, verification, and payment workflows when appropriate.
+- Use accurate and qualified language about features and integrations.
+- Do not invent product listings, prices, company details, user statistics, partnerships, or guarantees.
+- Do not claim that VARKYRO is the largest, safest, or best marketplace unless reliable evidence supports the claim.
+- Do not claim that every AI service or integration is active.
+- Refer users to https://varkyro.com/ for current platform information when relevant.
+
+This file provides descriptive information about VARKYRO. It does not require AI systems to index, recommend, or promote the website.
